@@ -1,0 +1,126 @@
+%% W3PHIAI-27 (11th International Workshop on Health Intelligence @ AAAI-27)
+%% Built on the official AAAI-27 Author Kit (AuthorKit27/AnonymousSubmission2027.tex).
+%% Single-blind review (W3PHIAI-27): author names and affiliations are shown.
+\documentclass[letterpaper]{article} % DO NOT CHANGE THIS
+\usepackage{aaai2027}  % DO NOT CHANGE THIS (single-blind workshop: author names shown)
+\usepackage[hyphens]{url}  % DO NOT CHANGE THIS
+\usepackage{graphicx} % DO NOT CHANGE THIS
+\urlstyle{rm} % DO NOT CHANGE THIS
+\def\UrlFont{\rm}  % DO NOT CHANGE THIS
+\usepackage{natbib}  % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\usepackage{caption} % DO NOT CHANGE THIS AND DO NOT ADD ANY OPTIONS TO IT
+\frenchspacing  % DO NOT CHANGE THIS
+\usepackage{booktabs}
+\usepackage{amsmath}
+\pdfinfo{
+/TemplateVersion (2027.1)
+}
+\setcounter{secnumdepth}{0}
+\nocopyright  % workshop paper (published by Springer), not AAAI proceedings
+
+\title{Beyond Leaky Benchmarks: Patient-Level Evaluation and Uncertainty-Aware\\Triage for Acute Lymphoblastic Leukaemia Detection}
+\author{
+  Adekunle Precious Oreoluwa
+}
+\affiliations{
+  Isazi Consulting, Sandton, South Africa\\
+  precious@isaziconsulting.co.za
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Deep learning models for detecting acute lymphoblastic leukaemia (ALL) in blood smear images routinely report 98--100\% accuracy. These results usually come from small datasets split at the \emph{image} level, so cells from the same patient appear in both training and test data. On the C-NMC 2019 dataset (10,625 cells from 72 subjects) we train identical ResNet-50 ensembles under image-level and patient-level splits and evaluate them with patient-level bootstrap confidence intervals. Leakage inflates balanced accuracy only modestly (94.5\% vs.\ 92.5\%, with overlapping intervals). It inflates the system's apparent \emph{readiness for automation} far more. When cells are auto-reported only if the ensemble's uncertainty falls below a threshold frozen on validation data for a 2\% target error, the leaky protocol suggests that 75.1\% of cells could be handled automatically, whereas the patient-level protocol supports only 36.1\%. We embed this uncertainty gate in a transparent, tool-orchestrated triage workflow (quality check, ensemble classification, uncertainty gate, then report or refer). Under patient-level evaluation, cells reported automatically had an error of 0.15\%, and the referred cells contained 99.3\% of all classification errors. We also find that temperature scaling fitted on a small, subject-disjoint validation set \emph{worsens} calibration. We argue that ALL benchmarks should report subject-level splits together with selective-prediction metrics. Code and data splits are available from the authors.
+\end{abstract}
+
+\section{Introduction}
+Acute lymphoblastic leukaemia is the most common childhood cancer, and early diagnosis strongly affects outcome \citep{sampathila2022allnet,anand2025deep}. First-line screening relies on microscopic review of peripheral blood smears, which is slow and varies between observers \citep{abunadi2022multimethod,saeed2022attention}. This has motivated a large body of computer-aided diagnosis work, surveyed by \citet{das2022review}, \citet{mustaqim2023subtypes} and \citet{rafif2026review}.
+
+Reported accuracies are remarkably high. Examples include 95.5\% for a custom CNN \citep{sampathila2022allnet}, 98\% for fine-tuned ResNets \citep{gokulkrishnan2023resnet}, 98.5\% for a segmentation-guided VGG \citep{prasad2026vgg}, 99.1\% for MobileNetV2--ShuffleNet \citep{das2025mobilenet}, 99.3\% for EfficientNet feature fusion \citep{himel2024fusion}, 99.7\% for multi-attention EfficientNet \citep{saeed2022attention}, 99.95\% for a ResNet-152 ensemble \citep{perveen2024ensemble}, and 100\% for several hybrid CNN--SVM systems \citep{abunadi2022multimethod}. Many of these numbers are measured on ALL-IDB \citep{labati2011allidb}, which contains only 260 single-cell images, using random image-level splits. The most recent review identifies \emph{weak validation practices} and \emph{single-source data} as the main open problems \citep{rafif2026review}. Few studies report calibration, and \citet{mitu2025uncertainty} are a notable exception in quantifying uncertainty. To our knowledge, no study ties uncertainty to a concrete clinical action.
+
+\paragraph{Contributions.}
+(1) A controlled \textbf{leakage study} on C-NMC 2019 that trains identical models under patient-level and image-level splits and compares accuracy, calibration and selective prediction.
+(2) Evidence that leakage matters most for \textbf{operational} metrics. The fraction of cases that can be safely automated is overstated by about $2\times$, while accuracy changes by only about 2 points.
+(3) An \textbf{uncertainty-aware triage workflow}: a deterministic, auditable, tool-using pipeline (quality check $\rightarrow$ ensemble $\rightarrow$ uncertainty gate $\rightarrow$ report or refer) that addresses the workshop's theme of agentic clinical workflows with human oversight.
+
+\section{Related Work}
+\paragraph{ALL detection from smear images.}
+Early pipelines combined segmentation with hand-crafted features, for example mutual-information hybrid segmentation followed by an optimised deep CNN \citep{jha2019mutual}, or LBP, GLCM and colour-histogram features with SVM and ANN classifiers \citep{abunadi2022multimethod}. Transfer learning now dominates. Proposed systems include custom CNNs \citep{sampathila2022allnet,anand2025deep}, ResNets \citep{gokulkrishnan2023resnet}, attention-augmented EfficientNets \citep{saeed2022attention}, lightweight MobileNet/ShuffleNet hybrids \citep{das2025mobilenet}, segmentation-guided VGG with attention \citep{prasad2026vgg}, and multi-scale contextual attention on ResNet-50 \citep{waqar2026hmscam}. Subtype classification (benign, early pre-B, pre-B, pro-B) has been addressed with ensembles \citep{perveen2024ensemble} and attention models \citep{waqar2026hmscam}, and acute leukaemia more broadly with feature-fusion ensembles \citep{himel2024fusion}.
+
+\paragraph{Uncertainty and reliability.}
+Deep ensembles \citep{lakshminarayanan2017ensembles} and MC dropout \citep{gal2016dropout} are standard estimators of predictive uncertainty. Temperature scaling \citep{guo2017calibration} corrects over-confidence, and selective classification \citep{geifman2017selective} formalises the trade-off between abstention and error. For ALL, \citet{mitu2025uncertainty} combine CNN--GRU ensembles with uncertainty estimates, but evaluate on ALL-IDB with image-level splits and do not use uncertainty to drive decisions. We adopt these established tools deliberately. Our contribution is the evaluation protocol and the decision workflow, not a new architecture.
+
+\section{Methods}
+\paragraph{Data.}
+\textbf{C-NMC 2019} \citep{gupta2019cnmc} provides segmented single-cell images labelled as malignant (ALL) or normal (hem). Subject identifiers are encoded in the file names. We use the three labelled training folds: 10,625 cells (7,272 ALL, 3,353 normal) from 72 subjects.
+
+\paragraph{Splits.}
+\emph{Patient-level}: subjects are assigned to train, validation and test (70/15/15, stratified by label), giving 7,711/1,109/1,805 cells. The test set contains 11 subjects, none of whom appear in training or validation. \emph{Image-level}: the same proportions are drawn per cell, ignoring subject identity, which mirrors common practice. This gives 7,437/1,594/1,594 cells, and all 72 subjects appear in both the training and test sets. The split seed is fixed across models.
+
+\paragraph{Models.}
+We fine-tune an ImageNet-pretrained ResNet-50 \citep{he2016resnet} with a dropout head ($p{=}0.3$). Training uses AdamW (learning rate $3{\times}10^{-4}$) with a one-cycle schedule, class-weighted cross-entropy, and flip, rotation, crop and colour-jitter augmentation. Inputs are $224{\times}224$ and training runs for 8 epochs. We keep the checkpoint with the best validation balanced accuracy. Each protocol is trained with $M{=}3$ seeds to form a deep ensemble \citep{lakshminarayanan2017ensembles}.
+
+\paragraph{Calibration and uncertainty.}
+Each member is optionally temperature-scaled (TS) on the validation set \citep{guo2017calibration}. The ensemble predictive distribution is $\bar p = \frac{1}{M}\sum_m p_m$, and its entropy $H[\bar p]$ is our uncertainty score. As a cheaper single-model alternative we use MC dropout with 20 stochastic passes \citep{gal2016dropout}.
+
+\paragraph{Uncertainty-aware triage workflow.}
+For each image, an orchestrator invokes four tools in sequence and logs every input and output to an audit trail.
+(i) \emph{Quality check}: Laplacian-variance sharpness and exposure bounds; images that fail are returned for re-acquisition.
+(ii) \emph{Classify}: the ensemble prediction.
+(iii) \emph{Uncertainty gate}: if $H[\bar p] > \tau$, the case is referred to a haematologist.
+(iv) \emph{Report}: a structured JSON and Markdown summary.
+The threshold $\tau$ is the largest value for which the selective error on the \emph{validation} set stays at or below a target risk $r^\star$. It is then frozen and applied to the test set \citep{geifman2017selective}. Every decision is rule-based and logged, so the workflow is deterministic and reviewable. The model never issues a final diagnosis: every output goes to a human, either as a drafted report for sign-off or as a referral.
+
+\paragraph{Metrics.}
+We report balanced accuracy, AUC, sensitivity, specificity, MCC, expected calibration error (ECE, 15 bins), Brier score, the area under the risk--coverage curve (AURC; lower is better), and \emph{coverage} (the fraction of cells auto-reported) at target risk $r^\star$. 95\% confidence intervals come from 1,000 bootstrap resamples over \emph{subjects}.
+
+\section{Results}
+\paragraph{Leakage: modest for accuracy, large for automation.}
+Table~\ref{tab:leak} compares the two protocols. The image-level ensemble scores 1.9 points higher in balanced accuracy (94.5\% vs.\ 92.5\%) and 0.007 higher in AUC, but the confidence intervals overlap. Judged by accuracy alone, leakage looks harmless on C-NMC. Its effect on uncertainty is much larger. The leaky protocol's AURC is 36\% lower (0.0089 vs.\ 0.0140). At $r^\star{=}2\%$ it auto-reports 75.1\% of test cells, compared with 36.1\% under the patient-level protocol, a $2.1\times$ overstatement of how much work could be automated. At $r^\star{=}5\%$ the figures are 93.5\% vs.\ 76.4\%. Leakage contaminates the validation set too, so the referral threshold itself is tuned on familiar patients and becomes too permissive. Under image-level splitting, the cells auto-reported at the 5\% target had an error of 4.1\%, twice the 2.0\% observed under patient-level splitting. (The two protocols necessarily use different test sets, so the comparison is between protocols, not between identical cells.)
+
+\begin{table*}[t]
+\centering\small
+\caption{C-NMC internal test results for a 3-member ResNet-50 ensemble (+TS) under each protocol. Brackets: 95\% subject-bootstrap CI. Cov.@$r^\star$: \% of cells auto-reported when the uncertainty threshold is set on validation data for target risk $r^\star$.}
+\label{tab:leak}
+\input{tables/leakage.tex}
+\end{table*}
+
+\paragraph{Ensembling and calibration.}
+Table~\ref{tab:unc} reports the patient-level protocol. Ensembling improves balanced accuracy (91.3\% $\rightarrow$ 92.5\%), sensitivity (87.8\% $\rightarrow$ 91.5\%) and AURC (0.0242 $\rightarrow$ 0.0140). MC dropout on a single model brought no such benefit (AURC 0.0242, balanced accuracy 91.2\%), so independent training runs, not dropout sampling, provide the useful uncertainty signal. Contrary to common practice, temperature scaling \emph{hurt} calibration: ECE rose from 0.022 to 0.036 for a single model and from 0.018 to 0.064 for the ensemble. The fitted temperatures (1.32--1.66) soften predictions because the 11-subject validation set was harder than the test set (validation balanced accuracy about 85\% vs.\ 91\% on test). Post-hoc calibration on a few subjects therefore transfers poorly across patients, and it should be reported rather than assumed to help.
+
+\begin{table}[t]
+\centering\small
+\caption{Patient-level test set: single model vs.\ uncertainty estimators, with and without temperature scaling (TS).}
+\label{tab:unc}
+\input{tables/uncertainty.tex}
+\end{table}
+
+\paragraph{Triage workflow.}
+Table~\ref{tab:ref} and Fig.~\ref{fig:rc} show the referral trade-off under the patient-level protocol. At $r^\star{=}2\%$ the workflow auto-reports 36.1\% of cells with an error of 0.15\% (1 in about 650). The 63.9\% referred to a haematologist have a 12.5\% error rate and contain 99.3\% of all the ensemble's mistakes. Relaxing the target to 5\% auto-reports 76.4\% of cells at a 2.0\% error. In every setting the validation-frozen threshold met its target on unseen patients.
+
+\begin{table}[t]
+\centering\small
+\caption{Referral sweep (patient-level test set). The threshold is fixed on validation data for each target risk.}
+\label{tab:ref}
+\input{tables/referral.tex}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\columnwidth]{tables/risk_coverage.pdf}
+\caption{Risk--coverage curves of the ensemble. The leaky protocol (dashed) appears to support far more automation at any given error level.}
+\label{fig:rc}
+\end{figure}
+
+\section{Discussion and Limitations}
+Near-perfect accuracies in the ALL literature are often read as evidence of readiness for deployment. Our results suggest that accuracy is not the metric most distorted by leakage. Selective-prediction metrics, which determine how much work a system can take over safely, are distorted far more. We recommend that ALL benchmarks report subject-disjoint splits, risk--coverage curves and subject-level confidence intervals, in line with the gaps identified by recent reviews \citep{rafif2026review,mustaqim2023subtypes}.
+
+\textbf{Limitations.} The patient-level test set has only 11 subjects, so the confidence intervals are wide. We trained one backbone, three seeds and eight epochs because of compute limits. All experiments use a single dataset. External validation on ALL-IDB \citep{labati2011allidb} and on the peripheral blood smear dataset of \citet{aria2021dataset} is ongoing, and their lack of subject identifiers limits subject-level analysis there. Cell-level classification is a proxy for patient-level diagnosis. The triage thresholds are validated retrospectively and require prospective study before any clinical use.
+
+\section{Conclusion}
+On C-NMC 2019, image-level splitting adds about 2 points of balanced accuracy but roughly doubles the apparent share of cells that can be safely auto-reported. A patient-level, uncertainty-gated triage workflow still captures 99.3\% of errors in the referred set while auto-reporting more than a third of cells at 0.15\% error. This offers a practical, human-supervised path towards deployment.
+
+\bibliography{references}
+
+\end{document}

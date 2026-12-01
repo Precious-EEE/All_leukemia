@@ -1,0 +1,153 @@
+\begin{thebibliography}{23}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Abunadi et~al.(2022)}]{abunadi2022multimethod}
+Abunadi, I.; et~al. 2022.
+\newblock Multi-Method Diagnosis of Blood Microscopic Sample for Early
+  Detection of Acute Lymphoblastic Leukemia Based on Deep Learning and Hybrid
+  Techniques.
+\newblock \emph{Sensors}.
+
+\bibitem[{Anand et~al.(2025)}]{anand2025deep}
+Anand, V.; et~al. 2025.
+\newblock Deep learning model for early acute lymphoblastic leukemia detection
+  using microscopic images.
+\newblock \emph{Scientific Reports}.
+
+\bibitem[{Aria et~al.(2021)Aria, Ghaderzadeh, Bashash et~al.}]{aria2021dataset}
+Aria, M.; Ghaderzadeh, M.; Bashash, D.; et~al. 2021.
+\newblock Acute Lymphoblastic Leukemia ({ALL}) image dataset.
+\newblock \emph{Kaggle}.
+\newblock Doi:10.34740/KAGGLE/DSV/2175623.
+
+\bibitem[{Das et~al.(2022)}]{das2022review}
+Das, P.~K.; et~al. 2022.
+\newblock A Systematic Review on Recent Advancements in Deep and Machine
+  Learning Based Detection and Classification of Acute Lymphoblastic Leukemia.
+\newblock \emph{IEEE Access}.
+
+\bibitem[{Das et~al.(2025)}]{das2025mobilenet}
+Das, P.~K.; et~al. 2025.
+\newblock An efficient deep learning system for automatic detection of Acute
+  Lymphoblastic Leukemia.
+\newblock \emph{ISA Transactions}.
+
+\bibitem[{Gal and Ghahramani(2016)}]{gal2016dropout}
+Gal, Y.; and Ghahramani, Z. 2016.
+\newblock Dropout as a {B}ayesian Approximation: Representing Model Uncertainty
+  in Deep Learning.
+\newblock In \emph{International Conference on Machine Learning (ICML)}.
+
+\bibitem[{Geifman and El-Yaniv(2017)}]{geifman2017selective}
+Geifman, Y.; and El-Yaniv, R. 2017.
+\newblock Selective Classification for Deep Neural Networks.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}.
+
+\bibitem[{Gokulkrishnan et~al.(2023)}]{gokulkrishnan2023resnet}
+Gokulkrishnan, N.; et~al. 2023.
+\newblock Deep Learning-Based Analysis of Blood Smear Images for Detection of
+  Acute Lymphoblastic Leukemia.
+\newblock In \emph{IEEE International Conference on Electronics, Computing and
+  Communication Technologies (CONECCT)}.
+
+\bibitem[{Guo et~al.(2017)Guo, Pleiss, Sun, and
+  Weinberger}]{guo2017calibration}
+Guo, C.; Pleiss, G.; Sun, Y.; and Weinberger, K.~Q. 2017.
+\newblock On Calibration of Modern Neural Networks.
+\newblock In \emph{International Conference on Machine Learning (ICML)}.
+
+\bibitem[{Gupta and Gupta(2019)}]{gupta2019cnmc}
+Gupta, A.; and Gupta, R. 2019.
+\newblock {C-NMC}: {B}-Lineage Acute Lymphoblastic Leukaemia: A Blood Cancer
+  Dataset.
+\newblock In \emph{ISBI 2019 C-NMC Challenge: Classification in Cancer Cell
+  Imaging}. Springer.
+
+\bibitem[{He et~al.(2016)He, Zhang, Ren, and Sun}]{he2016resnet}
+He, K.; Zhang, X.; Ren, S.; and Sun, J. 2016.
+\newblock Deep Residual Learning for Image Recognition.
+\newblock In \emph{IEEE Conference on Computer Vision and Pattern Recognition
+  (CVPR)}.
+
+\bibitem[{Himel et~al.(2024)}]{himel2024fusion}
+Himel, M. H. A. M.~H.; et~al. 2024.
+\newblock Feature Fusion Based Ensemble of Deep Networks for Acute Leukemia
+  Diagnosis Using Microscopic Smear Images.
+\newblock \emph{IEEE Access}.
+
+\bibitem[{Jha et~al.(2019)}]{jha2019mutual}
+Jha, K.~K.; et~al. 2019.
+\newblock Mutual Information based hybrid model and deep learning for Acute
+  Lymphocytic Leukemia detection in single cell blood smear images.
+\newblock \emph{Computer Methods and Programs in Biomedicine}.
+
+\bibitem[{Labati, Piuri, and Scotti(2011)}]{labati2011allidb}
+Labati, R.~D.; Piuri, V.; and Scotti, F. 2011.
+\newblock {ALL-IDB}: The Acute Lymphoblastic Leukemia Image Database for Image
+  Processing.
+\newblock In \emph{IEEE International Conference on Image Processing (ICIP)}.
+
+\bibitem[{Lakshminarayanan, Pritzel, and
+  Blundell(2017)}]{lakshminarayanan2017ensembles}
+Lakshminarayanan, B.; Pritzel, A.; and Blundell, C. 2017.
+\newblock Simple and Scalable Predictive Uncertainty Estimation using Deep
+  Ensembles.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}.
+
+\bibitem[{Mitu et~al.(2025)}]{mitu2025uncertainty}
+Mitu, S.~J.; et~al. 2025.
+\newblock Hybrid Deep Learning with Uncertainty Quantification for Robust
+  Detection of Acute Lymphoblastic Leukemia in Blood Smear Images.
+\newblock In \emph{IEEE International Conference on Biomedical Engineering,
+  Computer and Information Technology for Health (BECITHCON)}.
+
+\bibitem[{Mustaqim et~al.(2023)}]{mustaqim2023subtypes}
+Mustaqim, T.; et~al. 2023.
+\newblock Deep Learning for the Detection of Acute Lymphoblastic Leukemia
+  Subtypes on Microscopic Images: A Systematic Literature Review.
+\newblock \emph{IEEE Access}.
+
+\bibitem[{Perveen et~al.(2024)}]{perveen2024ensemble}
+Perveen, S.; et~al. 2024.
+\newblock A Framework for Early Detection of Acute Lymphoblastic Leukemia and
+  Its Subtypes From Peripheral Blood Smear Images Using Deep Ensemble Learning
+  Technique.
+\newblock \emph{IEEE Access}.
+
+\bibitem[{Prasad et~al.(2026)}]{prasad2026vgg}
+Prasad, P.; et~al. 2026.
+\newblock Automated Acute Lymphoblastic Leukemia Detection from Blood Smear
+  Images Using an Enhanced {VGG}-Based Hybrid Architecture and Novel K-Means
+  Segmentation.
+\newblock \emph{Journal of Wireless Mobile Networks, Ubiquitous Computing, and
+  Dependable Applications}.
+
+\bibitem[{Rafif et~al.(2026)}]{rafif2026review}
+Rafif, S.; et~al. 2026.
+\newblock Acute Lymphoblastic Leukemia Detection from Smear Images Using Deep
+  Learning: A Review.
+\newblock In \emph{Conference on Bioinformatics, Biomedical Engineering, and
+  Biotechnology (BIOXPLORE)}.
+
+\bibitem[{Saeed et~al.(2022)}]{saeed2022attention}
+Saeed, A.; et~al. 2022.
+\newblock A Deep Learning-Based Approach for the Diagnosis of Acute
+  Lymphoblastic Leukemia.
+\newblock \emph{Electronics}.
+
+\bibitem[{Sampathila et~al.(2022)}]{sampathila2022allnet}
+Sampathila, N.; et~al. 2022.
+\newblock Customized Deep Learning Classifier for Detection of Acute
+  Lymphoblastic Leukemia Using Blood Smear Images.
+\newblock \emph{Healthcare}.
+
+\bibitem[{Waqar et~al.(2026)}]{waqar2026hmscam}
+Waqar, A.; et~al. 2026.
+\newblock Multiscale contextual attention network for robust diagnosis of acute
+  lymphoblastic leukemia in blood smears: Implications for clinical adoption
+  and the role of medical science liaisons.
+\newblock \emph{Digital Health}.
+
+\end{thebibliography}
